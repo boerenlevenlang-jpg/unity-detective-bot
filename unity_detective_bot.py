@@ -53,6 +53,10 @@ logging.basicConfig(
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     level=logging.INFO,
 )
+# python-telegram-bot uses httpx internally. Its INFO request logs contain the
+# Telegram bot token in the request URL, so suppress routine transport logs.
+logging.getLogger("httpx").setLevel(logging.WARNING)
+logging.getLogger("httpcore").setLevel(logging.WARNING)
 log = logging.getLogger("unity-detective")
 
 # macOS framework builds of Python sometimes do not inherit the system trust
